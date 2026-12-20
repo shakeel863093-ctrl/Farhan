@@ -1,0 +1,6 @@
+{
+  "name": "SevenMuse",
+  "description": "A modern Liquid Glass Android music player with local audio playback, multi-language discovery, playlists, lyrics, optional cloud sync, and Muse AI recommendations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

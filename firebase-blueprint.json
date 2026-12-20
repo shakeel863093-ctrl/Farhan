@@ -1,0 +1,107 @@
+{
+  "entities": {
+    "CloudPlaylist": {
+      "title": "Cloud Playlist",
+      "description": "User-created playlist synced optionally to Firestore when signed in with Google.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID matching request.auth.uid."
+        },
+        "name": {
+          "type": "string",
+          "description": "Playlist name (1..80 chars)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional playlist description (0..300 chars)."
+        },
+        "mood": {
+          "type": "string",
+          "description": "Mood category tag (0..40 chars)."
+        },
+        "language": {
+          "type": "string",
+          "description": "Primary language tag (0..40 chars)."
+        },
+        "trackIds": {
+          "type": "array",
+          "description": "Ordered list of track identifiers (max 200 items)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last modified timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "name", "description", "mood", "language", "trackIds", "createdAt", "updatedAt"]
+    },
+    "CloudFavorite": {
+      "title": "Cloud Favorite Track",
+      "description": "User favorited track metadata synced optionally to Firestore when signed in with Google.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID matching request.auth.uid."
+        },
+        "title": {
+          "type": "string",
+          "description": "Track title (1..200 chars)."
+        },
+        "artist": {
+          "type": "string",
+          "description": "Track artist name (1..150 chars)."
+        },
+        "album": {
+          "type": "string",
+          "description": "Album name (0..200 chars)."
+        },
+        "language": {
+          "type": "string",
+          "description": "Detected or assigned language label (0..40 chars)."
+        },
+        "artworkUrl": {
+          "type": "string",
+          "description": "Optional artwork URL (0..600 chars)."
+        },
+        "previewUrl": {
+          "type": "string",
+          "description": "Optional legal 30s preview URL (0..600 chars)."
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": ["LOCAL_FULL", "AUDIUS_FULL", "ITUNES_PREVIEW", "CURATED_REF"],
+          "description": "Track source classification."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last modified timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "title", "artist", "album", "language", "artworkUrl", "previewUrl", "sourceType", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/CloudPlaylist" },
+      "description": "Per-user synced playlists."
+    },
+    "/users/{userId}/favorites/{trackKey}": {
+      "schema": { "$ref": "#/entities/CloudFavorite" },
+      "description": "Per-user synced favorite tracks."
+    }
+  }
+}
